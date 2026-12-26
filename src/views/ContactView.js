@@ -41,37 +41,47 @@ export default function ContactView({ workTitles }) {
     site.instagram ? [Instagram, `@${handle}`, 'Follow us on Instagram', site.instagram] : null,
   ].filter(Boolean);
 
-  // കോൺടാക്റ്റ് ഫീൽഡുകൾക്ക് ഡാർക്ക് തീം സ്റ്റൈൽ നൽകാൻ
+  const isDark = t.mode === 'dark';
+
+  // form fields follow the active theme
   const fieldSx = {
     '& .MuiOutlinedInput-root': {
-      color: '#ffffff',
-      '& fieldset': { borderColor: 'rgba(212, 175, 55, 0.3)' },
-      '&:hover fieldset': { borderColor: '#D4AF37' },
-      '&.Mui-focused fieldset': { borderColor: '#D4AF37' },
+      color: t.text,
+      bgcolor: `${t.overlay}.25)`,
+      transition: 'background-color .3s ease',
+      '& fieldset': { borderColor: t.line },
+      '&:hover fieldset': { borderColor: t.gold },
+      '&.Mui-focused fieldset': { borderColor: t.gold },
+      '&.Mui-focused': { bgcolor: `${t.overlay}.4)` },
     },
-    '& .MuiInputLabel-root': { color: 'rgba(255, 255, 255, 0.7)' },
-    '& .MuiInputLabel-root.Mui-focused': { color: '#D4AF37' },
-    '& .MuiSelect-icon': { color: '#D4AF37' },
+    '& .MuiInputLabel-root': { color: t.muted },
+    '& .MuiInputLabel-root.Mui-focused': { color: t.goldText },
+    '& .MuiSelect-icon': { color: t.gold },
+    '& input::-webkit-calendar-picker-indicator': { filter: isDark ? 'invert(1)' : 'none', cursor: 'pointer' },
+  };
+
+  const menuProps = {
+    PaperProps: { sx: { bgcolor: t.card, color: t.text, border: `1px solid ${t.line}`, backgroundImage: 'none' } },
   };
 
   return (
-    <>
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1.1fr' } }}>
-        {/* Left Side: Gradient Contact Details */}
+    <Box sx={{ bgcolor: t.bg, color: t.text, overflowX: 'clip', width: '100%' }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0,1fr)', md: 'minmax(0,1fr) minmax(0,1.1fr)' } }}>
+        {/* Left Side: Gold Contact Details (same in every theme) */}
         <Box sx={{ background: 'linear-gradient(150deg,#e7c867,#c79d2c 50%,#7c5b17)', color: '#0a0a0c', px: PX, py: { xs: 7, md: 12.5 } }}>
           <Eyebrow sx={{ color: '#0a0a0c' }}>Contact Us</Eyebrow>
-          <Box component="h1" sx={{ fontFamily: 'var(--font-lora), serif', fontWeight: 500, fontSize: { xs: 34, md: 54 }, mt: 2.25, mb: 5.5, color: '#0a0a0c' }}>
+          <Box component="h1" sx={{ fontFamily: 'var(--font-lora), serif', fontWeight: 500, fontSize: { xs: 34, md: 54 }, mt: 2.25, mb: 5.5, color: '#0a0a0c', overflowWrap: 'anywhere' }}>
             Let’s Plan Something Extraordinary
           </Box>
           {info.map(([Icon, a, b, href]) => (
             <Box key={a} sx={{ display: 'flex', gap: 2.25, mb: 4 }}>
               <Icon sx={{ fontSize: 28 }} />
-              <Box>
-                <Box 
-                  component={href ? 'a' : 'div'} 
-                  href={href || undefined} 
-                  target={href && href.startsWith('http') ? '_blank' : undefined} 
-                  rel="noopener" 
+              <Box sx={{ minWidth: 0 }}>
+                <Box
+                  component={href ? 'a' : 'div'}
+                  href={href || undefined}
+                  target={href && href.startsWith('http') ? '_blank' : undefined}
+                  rel="noopener"
                   sx={{ display: 'block', fontFamily: 'var(--font-lora), serif', fontSize: { xs: 20, md: 24 }, wordBreak: 'break-all', color: 'inherit', textDecoration: 'none' }}
                 >
                   {a}
@@ -83,33 +93,28 @@ export default function ContactView({ workTitles }) {
         </Box>
 
         {/* Right Side: WhatsApp Enquiry Form */}
-        <Box component="form" onSubmit={send} sx={{ bgcolor: '#09090B', px: PX, py: { xs: 7, md: 12.5 }, display: 'flex', flexDirection: 'column', gap: 2.5, borderLeft: '1px solid rgba(212, 175, 55, 0.15)' }}>
-          <Box component="h2" sx={{ fontFamily: 'var(--font-lora), serif', fontWeight: 500, fontSize: { xs: 28, md: 36 }, mb: 1.5 }}>
+        <Box
+          component="form"
+          onSubmit={send}
+          sx={{ bgcolor: t.paper, color: t.text, px: PX, py: { xs: 7, md: 12.5 }, display: 'flex', flexDirection: 'column', gap: 2.5, borderLeft: { md: `1px solid ${t.line}` }, borderTop: { xs: `1px solid ${t.line}`, md: 0 } }}
+        >
+          <Box component="h2" sx={{ fontFamily: 'var(--font-lora), serif', fontWeight: 500, fontSize: { xs: 28, md: 36 }, mb: 0.5, overflowWrap: 'anywhere' }}>
             <GoldText>Message Us on WhatsApp</GoldText>
           </Box>
+          <Box sx={{ color: t.muted, fontSize: 14.5, lineHeight: 1.7, mb: 1 }}>Share a few details and we will get back to you personally.</Box>
 
           <TextField label="Your Name" value={f.name} onChange={set('name')} required sx={fieldSx} />
           <TextField label="Phone" value={f.phone} onChange={set('phone')} type="tel" required sx={fieldSx} />
-          
-          <TextField select label="Event Type" value={f.type} onChange={set('type')} sx={fieldSx}>
+
+          <TextField select label="Event Type" value={f.type} onChange={set('type')} sx={fieldSx} SelectProps={{ MenuProps: menuProps }}>
             {types.map((w) => (
-              <MenuItem key={w} value={w} sx={{ bgcolor: '#121214', color: '#fff', '&:hover': { bgcolor: '#1E1E22' } }}>
+              <MenuItem key={w} value={w} sx={{ color: t.text, '&:hover': { bgcolor: `${t.overlay}.45)` }, '&.Mui-selected': { bgcolor: `${t.overlay}.6)` } }}>
                 {w}
               </MenuItem>
             ))}
           </TextField>
 
-          <TextField 
-            label="Event Date" 
-            value={f.date} 
-            onChange={set('date')} 
-            type="date" 
-            InputLabelProps={{ shrink: true }} 
-            sx={{
-              ...fieldSx,
-              '& input::-webkit-calendar-picker-indicator': { filter: 'invert(1)' }
-            }} 
-          />
+          <TextField label="Event Date" value={f.date} onChange={set('date')} type="date" InputLabelProps={{ shrink: true }} sx={fieldSx} />
 
           <TextField label="Message" value={f.message} onChange={set('message')} multiline rows={4} sx={fieldSx} />
 
@@ -117,7 +122,7 @@ export default function ContactView({ workTitles }) {
             <GoldButton type="submit" sx={{ background: '#25D366', color: '#fff', '&:hover': { background: '#1ebe5b' } }}>
               Send on WhatsApp
             </GoldButton>
-            <Box sx={{ mt: 1.75, fontSize: 12, color: 'rgba(255,255,255,0.5)' }}>
+            <Box sx={{ mt: 1.75, fontSize: 12, color: t.muted }}>
               Your message opens directly in WhatsApp.
             </Box>
           </Box>
@@ -125,9 +130,9 @@ export default function ContactView({ workTitles }) {
       </Box>
 
       {/* Google Maps Section */}
-      <Box sx={{ height: { xs: 320, md: 440 }, position: 'relative', filter: 'invert(90%) hue-rotate(180deg)' }}>
+      <Box sx={{ height: { xs: 320, md: 440 }, position: 'relative', borderTop: `2px solid ${t.gold}`, bgcolor: t.deepBg, filter: isDark ? 'invert(90%) hue-rotate(180deg)' : 'none' }}>
         <Box component="iframe" title={`${site.name} location`} src={`https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`} loading="lazy" sx={{ border: 0, width: '100%', height: '100%' }} />
       </Box>
-    </>
+    </Box>
   );
 }

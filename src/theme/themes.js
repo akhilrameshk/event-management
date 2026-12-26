@@ -1,50 +1,54 @@
 import { createTheme } from '@mui/material/styles';
 
+// dark  : fully dark (warm black + gold).
+// royal : whole page in deep wine burgundy + gold + cream, tuned to the hero video.
 const tokens = {
-  // നേർത്ത പാട പോലത്തെ സോഫ്റ്റ് ടോൺ (കടുത്ത ബ്ലാക്ക് / ഡാർക്ക് ബാക്ക്ഗ്രൗണ്ട് ഒഴിവാക്കി)
+  // Dark: truly dark, warm black + gold (whole page dark)
   dark: {
-    mode: 'light',
-    bg: '#F4F1EC',
-    paper: '#EAE5DC',
-    text: '#23201E',
-    muted: '#635C54',
-    line: 'rgba(184,137,43,.32)',
-    gold: '#B8892B',
-    goldText: '#8A6414',
+    mode: 'dark',
+    bg: '#0B0907',
+    paper: '#15110D',
+    text: '#F3E9D6',
+    muted: '#B9AA92',
+    line: 'rgba(212,175,55,.30)',
+    gold: '#C9A13B',
+    goldText: '#E3C774',      // readable gold on dark surfaces
     goldLight: '#F1D98A',
-    headerBg: 'rgba(42,39,45,.92)',
-    footerBg: '#EAE5DC',
-    deepBg: '#3A3540',
+    headerBg: 'rgba(8,6,5,.92)',
+    footerBg: '#070504',
+    deepBg: '#120E0A',
+    deepBgAlt: '#1C150E',
     deepLine: 'rgba(212,175,55,.32)',
     onDeep: '#F8EEDD',
-    onDeepMuted: '#E6D9C0',
-    overlay: 'rgba(58,53,64,',
-    gradient: 'linear-gradient(135deg,#7A5A14,#B8892B 50%,#6E500F)',
+    onDeepMuted: '#D9CBB0',
+    overlay: 'rgba(8,6,5,',
+    gradient: 'linear-gradient(135deg,#F6E3A1,#D4AF37 50%,#B8892B)',   // light gold: this theme has no light surfaces
     gradientOnDeep: 'linear-gradient(135deg,#F6E3A1,#D4AF37 50%,#9A7424)',
-    card: '#FAF8F5',
+    card: '#17120D',
   },
 
-  // രണ്ടാമത്തെ കളർ (Royal / Wine): നേർത്ത വൈൻ-ഐവറി പാട പോലെ (താഴത്തേക്ക് ഡാർക്ക് ബ്ലാക്ക് ഇല്ല)
+  // Royal Burgundy: whole page in deep wine (the video's red carpet) + gold + cream
   royal: {
-    mode: 'light',
-    bg: '#FCF9F7',
-    paper: '#F4ECEF',
-    text: '#2B1B24',
-    muted: '#6C5562',
-    line: 'rgba(138,44,68,.25)',
-    gold: '#B8892B',
-    goldText: '#8A6414',
+    mode: 'dark',
+    bg: '#34101C',
+    paper: '#431826',
+    text: '#F8EEDD',
+    muted: '#E0C9D0',
+    line: 'rgba(241,217,138,.30)',
+    gold: '#C9A13B',
+    goldText: '#EBD28A',
     goldLight: '#F1D98A',
-    headerBg: 'rgba(90,24,39,.94)',
-    footerBg: '#F4ECEF',
-    deepBg: '#5A1827',
-    deepLine: 'rgba(241,217,138,.35)',
+    headerBg: 'rgba(52,16,28,.96)',
+    footerBg: '#260A12',
+    deepBg: '#2C0D17',
+    deepBgAlt: '#3A1220',
+    deepLine: 'rgba(241,217,138,.38)',
     onDeep: '#F8EEDD',
-    onDeepMuted: '#E6D4DC',
-    overlay: 'rgba(90,24,39,',
-    gradient: 'linear-gradient(135deg,#7A5A14,#B8892B 50%,#6E500F)',
+    onDeepMuted: '#E8D3D9',
+    overlay: 'rgba(44,13,23,',
+    gradient: 'linear-gradient(135deg,#F6E3A1,#D4AF37 50%,#B8892B)',
     gradientOnDeep: 'linear-gradient(135deg,#F6E3A1,#D4AF37 50%,#9A7424)',
-    card: '#FFFFFF',
+    card: '#431826',
   },
 };
 
@@ -65,23 +69,13 @@ export function buildTheme(name) {
     typography: {
       fontFamily: 'var(--font-poppins), sans-serif',
       fontWeightRegular: 300,
-      h1: heading,
-      h2: heading,
-      h3: heading,
-      h4: heading,
-      h5: heading,
+      h1: heading, h2: heading, h3: heading, h4: heading, h5: heading,
     },
     custom: t,
     components: {
       MuiButton: {
         styleOverrides: {
-          root: {
-            borderRadius: 0,
-            letterSpacing: '.18em',
-            fontSize: 12,
-            fontWeight: 500,
-            padding: '14px 34px',
-          },
+          root: { borderRadius: 0, letterSpacing: '.18em', fontSize: 12, fontWeight: 500, padding: '14px 34px' },
         },
       },
     },

@@ -12,8 +12,9 @@ const Ctx = createContext({
 
 export const useThemeMode = () => useContext(Ctx);
 
-const VALID_MODES = ['dark', 'royal', 'grape'];
+const VALID_MODES = ['dark', 'royal'];
 const normalizeMode = (m) => (VALID_MODES.includes(m) ? m : 'royal');
+const BROWSER_COLOR = { dark: '#0B0907', royal: '#34101C' };
 
 // The default comes from Admin > Settings > Default theme. A visitor's own choice is remembered in the browser.
 export default function AppThemeProvider({ children, defaultMode = 'royal' }) {
@@ -27,6 +28,13 @@ export default function AppThemeProvider({ children, defaultMode = 'royal' }) {
     }
     setReady(true);
   }, []);
+
+  // Keep <html data-theme> (loader + first-paint colours) and the browser bar colour in sync.
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', mode);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', BROWSER_COLOR[mode] || BROWSER_COLOR.royal);
+  }, [mode]);
 
   const setMode = (nextMode) => {
     const normalized = normalizeMode(nextMode);
