@@ -27,3 +27,13 @@ html { background: #0a0a0c; }
 @keyframes ee-slide { 0% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
 @keyframes ee-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ee-ring, .ee-ring2, .ee-shield, .ee-name, .ee-bar i { animation: none; } }
+/* Append this at the END of src/app/globals.css */
+/* Loader + first paint follow the selected theme */
+html[data-theme='dark'] .ee-loader {
+  background: radial-gradient(circle at 50% 40%, #1c150e 0%, #0b0907 70%);
+}
+html[data-theme='royal'] .ee-loader {
+  background: radial-gradient(circle at 50% 40%, #4a1424 0%, #34101c 55%, #260a12 100%);
+}
+html[data-theme='dark'] body { background: #0b0907; }
+html[data-theme='royal'] body { background: #34101c; }

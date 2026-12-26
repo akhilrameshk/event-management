@@ -171,4 +171,4 @@ export function Section({ children, alt, sx, id }) {
       {children}
     </Box>
   );
-}
+} 

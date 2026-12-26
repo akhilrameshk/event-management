@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Box } from '@mui/material';
 import { NAV, toTel } from '@/config/site';
 import { useSite } from './SiteProvider';
-import { useT, PX } from './ui';
+import { useT, PX, GoldButton } from './ui';
 
 export default function Footer() {
   const t = useT();
@@ -12,7 +12,7 @@ export default function Footer() {
 
   const headSx = {
     fontFamily: 'var(--font-lora), serif',
-    color: t.goldText || '#F5E6C8',
+    color: t.goldLight, // goldText is too dark on the dark footer
     letterSpacing: '.25em',
     textTransform: 'uppercase',
     fontSize: 13,
@@ -23,9 +23,9 @@ export default function Footer() {
     '&::after': {
       content: '""',
       position: 'absolute',
-      bottom: -6,
+      bottom: -8,
       left: 0,
-      width: 28,
+      width: 32,
       height: 1,
      
     },
@@ -38,22 +38,24 @@ export default function Footer() {
     fontSize: 14,
     display: 'block',
     mb: 1.25,
-    '&:hover': {
-      color: t.gold || '#D4AF37',
-      transform: 'translateX(4px)',
-    },
+    '&:hover': { color: t.goldLight, transform: 'translateX(4px)' },
   };
 
   return (
     <Box
       component="footer"
       sx={{
-       bgcolor: t.headerBg, // ഡൈനാമിക് തീം ബാക്ക്ഗ്രൗണ്ട്
-        color: t.onDeep || 'rgba(255, 255, 255, 0.7)',
-        borderTop: `1px solid ${t.deepLine || 'rgba(212, 175, 55, 0.25)'}`,
+        position: 'relative',
+        bgcolor: t.deepBg,
+        backgroundImage: `radial-gradient(circle at 50% 0, rgba(212,175,55,.14), transparent 60%)`,
+        color: t.onDeep,
         px: PX,
-        pt: { xs: 6, md: 9 },
+        pt: { xs: 7, md: 10 },
         pb: { xs: 12, md: 4 },
+        '&::before': {
+          content: '""', position: 'absolute', top: 0, left: 0, right: 0, height: 2,
+          background: `linear-gradient(90deg,transparent,${t.gold},${t.goldLight},${t.gold},transparent)`,
+        },
       }}
     >
       <Box
@@ -65,7 +67,7 @@ export default function Footer() {
           gap: { xs: 5, md: 8 },
         }}
       >
-        {/* Brand Column */}
+        {/* Brand */}
         <Box>
           <Box sx={{ mb: 2 }}>
             <Image
@@ -76,21 +78,24 @@ export default function Footer() {
               style={{ width: 260, maxWidth: '100%', height: 'auto' }}
             />
           </Box>
-          <Box
-            sx={{
-              mt: 2,
-              maxWidth: 380,
-              fontSize: 14,
-              lineHeight: 1.7,
-              color: t.onDeepMuted || 'rgba(255,255,255,0.6)',
-            }}
-          >
+          <Box sx={{ mt: 2, maxWidth: 380, fontSize: 14, lineHeight: 1.8, color: t.onDeepMuted }}>
             Premium event management company in {site.locality}, {site.region}.
             Crafting weddings, corporate events, parties, and launches with pure elegance.
           </Box>
+          <GoldButton
+            outlined
+            onDeep
+            component="a"
+            href={site.wa(`Hi ${site.name}, I would like to enquire about an event.`)}
+            target="_blank"
+            rel="noopener"
+            sx={{ mt: 3 }}
+          >
+            Enquire on WhatsApp
+          </GoldButton>
         </Box>
 
-        {/* Explore Links */}
+        {/* Explore */}
         <Box>
           <Box sx={headSx}>Explore</Box>
           <Box sx={{ mt: 1 }}>
@@ -102,7 +107,7 @@ export default function Footer() {
           </Box>
         </Box>
 
-        {/* Contact Info */}
+        {/* Contact */}
         <Box>
           <Box sx={headSx}>Contact Us</Box>
           <Box sx={{ mt: 1 }}>
@@ -111,7 +116,7 @@ export default function Footer() {
                 📞 {p}
               </Box>
             ))}
-            <Box sx={{ fontSize: 14, color: t.onDeepMuted || 'rgba(255, 255, 255, 0.7)', mb: 1.25, lineHeight: 1.6 }}>
+            <Box sx={{ fontSize: 14, color: t.onDeepMuted, mb: 1.25, lineHeight: 1.6 }}>
               📍 {site.address}
             </Box>
             {site.email && (
@@ -120,13 +125,7 @@ export default function Footer() {
               </Box>
             )}
             {site.instagram && (
-              <Box
-                component="a"
-                href={site.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={linkSx}
-              >
+              <Box component="a" href={site.instagram} target="_blank" rel="noopener noreferrer" sx={linkSx}>
                 📸 Instagram (@ELEGNAT_EVENT_KL04)
               </Box>
             )}
@@ -134,18 +133,19 @@ export default function Footer() {
         </Box>
       </Box>
 
-      {/* Copyright Bar */}
+      {/* Copyright */}
       <Box
         sx={{
           maxWidth: 1280,
           mx: 'auto',
-          borderTop: `1px solid ${t.deepLine || 'rgba(255, 255, 255, 0.08)'}`,
+          borderTop: `1px solid ${t.deepLine}`,
           mt: 7,
           pt: 3,
           textAlign: 'center',
           fontSize: 12,
           letterSpacing: '.12em',
-          color: t.onDeepMuted || 'rgba(255, 255, 255, 0.4)',
+          color: t.onDeepMuted,
+          opacity: 0.8,
         }}
       >
         © {new Date().getFullYear()} {site.name}. All photos and videos are copyright protected.

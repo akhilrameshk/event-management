@@ -34,8 +34,17 @@ export const viewport = { themeColor: '#0a0a0c', width: 'device-width', initialS
 
 export default async function RootLayout({ children }) {
   const s = await getSettings();
+  const def = s.defaultTheme === 'dark' ? 'dark' : 'royal';
+  // Runs before first paint: puts the visitor's theme on <html data-theme="...">,
+  // so the loader and the page background already use the right colours (no flash).
+  const themeInit =
+    `(function(){var t='${def}';try{var x=localStorage.getItem('ee-theme');if(x==='dark'||x==='royal')t=x;}catch(e){}` +
+    `document.documentElement.setAttribute('data-theme',t);})();`;
   return (
-    <html lang="en-IN" className={`${lora.variable} ${poppins.variable}`}>
+    <html lang="en-IN" className={`${lora.variable} ${poppins.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+      </head>
       <body>
         <BrandLoader id="ee-boot" />
         <noscript><style>{'#ee-boot{display:none}'}</style></noscript>
