@@ -21,7 +21,7 @@ const SCENES = [
   { from: 14.2, label: 'Parties' },
 ];
 const TEXT_AT = 3.2; // seconds; headline fades in once the camera is inside the hall
-const SCROLL_DELAY = 1300; // ms after the video ends
+const SCROLL_DELAY = 4000; // ms the finished hero text stays on screen (reading time) before gliding down
 
 export default function HeroVideo({ videoSrc, poster, fallbackImage, targetId, children, strip }) {
   const t = useT();
