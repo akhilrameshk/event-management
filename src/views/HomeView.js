@@ -5,6 +5,7 @@ import { Box } from '@mui/material';
 import { keyframes } from '@mui/system';
 import { useSite } from '@/components/SiteProvider';
 import Testimonials from '@/components/Testimonials';
+import EnquiryDialog from '@/components/EnquiryDialog';
 import HeroVideo from '@/components/HeroVideo';
 import { useT, GoldText, Eyebrow, SectionTitle, Photo, GoldButton, Section } from '@/components/ui';
 
@@ -118,6 +119,8 @@ function Tilt({ children }) {
 export default function HomeView({ works, featured, content, testimonials }) {
   const t = useT();
   const site = useSite();
+  const [enq, setEnq] = useState(null);
+  const [enqAny, setEnqAny] = useState(false);
   const hc = content.home;
   const im = (id) => (id ? content.images[id] : null);
   const mosaic = featured
@@ -271,9 +274,11 @@ export default function HomeView({ works, featured, content, testimonials }) {
                       </Box>
                       <Box
                         className="exp"
-                        component={Link}
-                        href="/our-works"
+                        component="button"
+                        type="button"
+                        onClick={() => setEnq(w.title)}
                         sx={{
+                          font: 'inherit', cursor: 'pointer',
                           display: 'inline-flex', alignItems: 'center', gap: 1.5, mt: 3,
                           pl: 2.75, pr: 0.75, py: 0.75,
                           border: `1px solid ${t.gold}`, borderRadius: 999,
@@ -285,7 +290,7 @@ export default function HomeView({ works, featured, content, testimonials }) {
                           '&:hover .arrc': { bgcolor: '#2A1A06', color: t.goldLight },
                         }}
                       >
-                        Explore
+                        Enquire Now
                         <Box component="span" className="arr arrc" sx={{ width: 34, height: 34, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', bgcolor: t.gold, color: '#2A1A06', fontSize: 16, letterSpacing: 0, transition: 'transform .4s ease, background-color .4s ease, color .4s ease' }}>→</Box>
                       </Box>
                     </Box>
@@ -483,7 +488,7 @@ export default function HomeView({ works, featured, content, testimonials }) {
               </Box>
               <Box sx={{ color: t.onDeepMuted, mb: 4, fontSize: { xs: 15, md: 17 }, letterSpacing: '.04em' }}>{site.phones.join('  |  ')}</Box>
               <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
-                <GoldButton component="a" href={site.wa(`Hi ${site.name}, I would like to enquire about an event.`)} target="_blank" rel="noopener">
+                <GoldButton type="button" onClick={() => setEnqAny(true)}>
                   Enquire Now
                 </GoldButton>
                 <GoldButton outlined onDeep component="a" href={`tel:${site.tel}`}>Call Us</GoldButton>
@@ -492,6 +497,8 @@ export default function HomeView({ works, featured, content, testimonials }) {
           </Box>
         </Reveal>
       </Section>
+      <EnquiryDialog open={Boolean(enq)} onClose={() => setEnq(null)} eventType={enq || undefined} />
+      <EnquiryDialog open={enqAny} onClose={() => setEnqAny(false)} types={works.map((w) => w.title)} />
     </Box>
   );
 }

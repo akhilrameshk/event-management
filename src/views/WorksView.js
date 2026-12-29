@@ -2,7 +2,9 @@
 import Link from 'next/link';
 import { Box } from '@mui/material';
 import { keyframes } from '@mui/system';
+import { useState } from 'react';
 import { useSite } from '@/components/SiteProvider';
+import EnquiryDialog from '@/components/EnquiryDialog';
 import { useT, GoldText, SectionTitle, Photo, Overlay, GoldButton, Section } from '@/components/ui';
 
 const zoom = keyframes`
@@ -26,6 +28,8 @@ const STEPS = [
 export default function WorksView({ works }) {
   const t = useT();
   const site = useSite();
+  const [enq, setEnq] = useState(null);
+  const [enqAny, setEnqAny] = useState(false);
 
   return (
     <Box sx={{ bgcolor: t.bg, color: t.text, overflowX: 'clip', width: '100%' }}>
@@ -63,9 +67,9 @@ export default function WorksView({ works }) {
               </GoldText>
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1.5, my: 2.5 }}>
-              <Box sx={{ width: 60, height: 1, background: `linear-gradient(90deg,transparent,${t.gold})` }} />
+              <Box sx={{ width: 60, height: '1px', background: `linear-gradient(90deg,transparent,${t.gold})` }} />
               <Box sx={{ width: 8, height: 8, bgcolor: t.gold, transform: 'rotate(45deg)' }} />
-              <Box sx={{ width: 60, height: 1, background: `linear-gradient(270deg,transparent,${t.gold})` }} />
+              <Box sx={{ width: 60, height: '1px', background: `linear-gradient(270deg,transparent,${t.gold})` }} />
             </Box>
             <Box sx={{ maxWidth: 620, mx: 'auto', fontSize: { xs: 15, md: 17 }, color: '#fff', lineHeight: 1.7, textShadow: '0 1px 3px rgba(0,0,0,.8), 0 2px 16px rgba(0,0,0,.6)' }}>
               Event management services in {site.locality}, from intimate gatherings to grand productions.
@@ -140,10 +144,8 @@ export default function WorksView({ works }) {
               )}
               <GoldButton
                 outlined
-                component="a"
-                href={site.wa(`Hi ${site.name}, I would like to know more about ${w.title}.`)}
-                target="_blank"
-                rel="noopener"
+                type="button"
+                onClick={() => setEnq(w.title)}
                 sx={{ mt: 1.5 }}
               >
                 Enquire about this →
@@ -196,13 +198,15 @@ export default function WorksView({ works }) {
             <GoldText>Planning an event? Let’s talk.</GoldText>
           </Box>
           <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <GoldButton component="a" href={site.wa(`Hi ${site.name}, I would like to enquire about an event.`)} target="_blank" rel="noopener">
+            <GoldButton type="button" onClick={() => setEnqAny(true)}>
               Enquire Now
             </GoldButton>
             <GoldButton outlined component={Link} href="/contact">Contact Us</GoldButton>
           </Box>
         </Box>
       </Section>
+      <EnquiryDialog open={Boolean(enq)} onClose={() => setEnq(null)} eventType={enq || undefined} />
+      <EnquiryDialog open={enqAny} onClose={() => setEnqAny(false)} types={works.map((w) => w.title)} />
     </Box>
   );
 }

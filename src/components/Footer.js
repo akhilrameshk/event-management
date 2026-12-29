@@ -4,11 +4,14 @@ import Image from 'next/image';
 import { Box } from '@mui/material';
 import { NAV, toTel } from '@/config/site';
 import { useSite } from './SiteProvider';
+import { useState } from 'react';
+import EnquiryDialog from './EnquiryDialog';
 import { useT, PX, GoldButton } from './ui';
 
 export default function Footer() {
   const t = useT();
   const site = useSite();
+  const [enqOpen, setEnqOpen] = useState(false);
 
   const headSx = {
     fontFamily: 'var(--font-lora), serif',
@@ -26,8 +29,8 @@ export default function Footer() {
       bottom: -8,
       left: 0,
       width: 32,
-      height: 1,
-     
+      height: '1px',
+      
     },
   };
 
@@ -42,6 +45,7 @@ export default function Footer() {
   };
 
   return (
+    <>
     <Box
       component="footer"
       sx={{
@@ -85,10 +89,8 @@ export default function Footer() {
           <GoldButton
             outlined
             onDeep
-            component="a"
-            href={site.wa(`Hi ${site.name}, I would like to enquire about an event.`)}
-            target="_blank"
-            rel="noopener"
+            type="button"
+            onClick={() => setEnqOpen(true)}
             sx={{ mt: 3 }}
           >
             Enquire on WhatsApp
@@ -151,5 +153,7 @@ export default function Footer() {
         © {new Date().getFullYear()} {site.name}. All photos and videos are copyright protected.
       </Box>
     </Box>
+    <EnquiryDialog open={enqOpen} onClose={() => setEnqOpen(false)} />
+    </>
   );
 }

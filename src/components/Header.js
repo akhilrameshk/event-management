@@ -8,6 +8,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { NAV } from '@/config/site';
 import { useSite } from './SiteProvider';
+import EnquiryDialog from './EnquiryDialog';
 import { useT, GoldButton } from './ui';
 
 export default function Header() {
@@ -15,6 +16,7 @@ export default function Header() {
   const site = useSite();
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [enqOpen, setEnqOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const isHome = path === '/';
   const active = (h) => (h === '/' ? path === '/' : path.startsWith(h));
@@ -80,7 +82,7 @@ export default function Header() {
                 {n.label}
               </Button>
             ))}
-            <GoldButton component="a" href={site.wa(`Hi ${site.name}, I would like to enquire about an event.`)} target="_blank" rel="noopener">
+            <GoldButton type="button" onClick={() => setEnqOpen(true)}>
               Enquire Now
             </GoldButton>
           </Box>
@@ -113,10 +115,11 @@ export default function Header() {
             </Box>
           ))}
         </Box>
-        <GoldButton component="a" href={site.wa(`Hi ${site.name}, I would like to enquire about an event.`)} target="_blank" rel="noopener" sx={{ mt: 4 }}>
+        <GoldButton type="button" onClick={() => { setOpen(false); setEnqOpen(true); }} sx={{ mt: 4 }}>
           Enquire Now
         </GoldButton>
       </Drawer>
+      <EnquiryDialog open={enqOpen} onClose={() => setEnqOpen(false)} />
     </>
   );
 }
