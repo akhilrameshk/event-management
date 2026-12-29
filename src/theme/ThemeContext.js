@@ -30,11 +30,14 @@ export default function AppThemeProvider({ children, defaultMode = 'royal' }) {
   }, []);
 
   // Keep <html data-theme> (loader + first-paint colours) and the browser bar colour in sync.
+  // Wait until the saved theme has been applied: before that, `mode` is only the admin default and would
+  // overwrite the correct data-theme set by the inline script in layout.js (this caused the loader to flash the wrong colour).
   useEffect(() => {
+    if (!ready) return;
     document.documentElement.setAttribute('data-theme', mode);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', BROWSER_COLOR[mode] || BROWSER_COLOR.royal);
-  }, [mode]);
+  }, [mode, ready]);
 
   const setMode = (nextMode) => {
     const normalized = normalizeMode(nextMode);
